@@ -24,9 +24,19 @@ const App = () => {
         show={showModal}
         title="Some kinda modal title"
         onClose={closeModal}
-      >
-        <p>This is modal content</p>
-      </Modal>
+        buttons={[
+          {
+            type: "success",
+            label: "Continue",
+            onClick: () => alert("Continue clicked"),
+          },
+          {
+            type: "danger",
+            label: "Close",
+            onClick: closeModal,
+          },
+        ]}
+      ></Modal>
     </div>
   );
 };

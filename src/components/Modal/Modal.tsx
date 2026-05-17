@@ -1,13 +1,20 @@
-import React from "react";
 import Backdrop from "../Backdrop/Backdrop";
+import type { ModalButton } from "../../types";
 
 interface Props extends React.PropsWithChildren {
   show: boolean;
   title: string;
   onClose: React.MouseEventHandler;
+  buttons?: ModalButton[];
 }
 
-const Modal: React.FC<Props> = ({ show, title, onClose, children }) => {
+const Modal: React.FC<Props> = ({
+  show,
+  title,
+  onClose,
+  children,
+  buttons = [],
+}) => {
   return (
     <>
       <Backdrop show={show} onClick={onClose} />
@@ -24,9 +31,15 @@ const Modal: React.FC<Props> = ({ show, title, onClose, children }) => {
             <div className="modal-body">{children}</div>
 
             <div className="modal-footer">
-              <button className="btn btn-danger" onClick={onClose}>
-                Close
-              </button>
+              {buttons.map((button, index) => (
+                <button
+                  key={index}
+                  className={`btn btn-${button.type}`}
+                  onClick={button.onClick}
+                >
+                  {button.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
